@@ -65,6 +65,7 @@ these.
 | Key | Default | |
 |---|---|---|
 | `allow-on-database-error` | `true` | If the database cannot be reached when a player joins: `true` lets them in, `false` keeps everyone out until it is back |
+| `banned-player-servers` | `[]` | Servers that players with a network-wide ban may still join, e.g. a lobby. See [[Networks]] |
 
 ## import
 `litebans-folder`: where the LiteBans folder is for `/graffbans import litebans`. Empty means

@@ -44,6 +44,23 @@ A backend's name is its `server-name` in GraffBans' `config.yml`, which must mat
   `/unban Steve server:survival` only that one.
 - Scopes also work in template `flags` and with `/lockdown`.
 
+## A lobby for banned players
+With `login.banned-player-servers` in `config.yml` (use the same list on the proxy and every backend),
+players with a network-wide ban are not turned away:
+
+```yaml
+login:
+  banned-player-servers: [lobby]
+```
+
+- Joining the network, they are sent to the first listed server and told why they are banned.
+- They cannot switch to any other server.
+- Banned while online, they are moved to that server instead of being disconnected.
+- A ban only for that server (`server:lobby`) still keeps them out completely.
+
+On a single server without a proxy, put the server's own `server-name` in the list to let banned players
+in there.
+
 ## Lockdown on a network
 `/lockdown <reason>` typed on the proxy locks the whole network; `server:<name>` locks one server.
 Lockdowns are stored in the database, so they hold on every instance and after restarts.
