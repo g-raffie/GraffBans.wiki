@@ -29,6 +29,32 @@ With mysql / mariadb, cross-server sync turns on by itself.
 | `command-blacklist` | Commands a muted player cannot use, e.g. `/msg`, `/r`, `/mail send`. An entry also blocks everything after it (`/msg` blocks `/msg Bob hi`). `[]` blocks none |
 | `prevent-bypass` | Also block the same commands with a plugin prefix (`/essentials:msg`) |
 
+## warnings
+Automatic consequences for repeated warnings, and how long warnings count.
+
+```yaml
+warnings:
+  expire-after: 30d
+  actions:
+    - '3:/kick -s:$silent $player Final warning: $reason'
+    - '4+:/tempban -s:$silent $player 1d Reached $count warnings: $list'
+  actions-as-console: false
+  clear-after-action: false
+```
+
+| Key | Default | |
+|---|---|---|
+| `expire-after` | `permanent` | How long a warning given without a duration counts. `/warn Bob 7d ...` and `duration:permanent` still set their own |
+| `actions` | `[]` | `'<count>:<command>'` runs when a warning brings the player to exactly that many warnings in effect; `'<count>+:<command>'` at that many or more |
+| `actions-as-console` | `false` | `true`: the console runs the actions. `false`: whoever gave the warning does, with their own permissions |
+| `clear-after-action` | `false` | After an action ran, the player's warnings in effect are removed, so counting starts again |
+
+Filled in inside actions: `$player` (name), `$playerUUID`, `$reason` (of this warning), `$list` (reasons of
+all warnings in effect), `$count`, `$id`, `$executor`, `$silent` (`true` / `false`; `-s:$silent` keeps a
+silent warning's action silent). A command starting with `console:` is always run by the console. The
+count includes the new warning; expired and removed warnings do not count. Template actions run after
+these.
+
 ## security
 | Key | Default | |
 |---|---|---|
