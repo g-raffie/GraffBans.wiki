@@ -4,7 +4,7 @@ GraffBans has a web panel built in: no separate website, no PHP, nothing extra t
 with their own account, look up players, punish, change or remove punishments and answer appeals.
 Players can appeal (see [[Appeals]]), and if you want, anyone can browse a public ban list.
 
-> The panel is part of the development build; it is not released yet.
+> Part of the open beta (free while the beta lasts).
 
 ## Contents
 - [Turning it on](#turning-it-on)

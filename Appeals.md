@@ -3,7 +3,7 @@
 Banned and muted players can appeal in the [[Web Panel]]. Staff answer them there, and a Discord channel can
 get a notice for every new appeal, reply and decision.
 
-> Part of the development build; not released yet.
+> Part of the open beta (free while the beta lasts).
 
 ## How it works for the player
 

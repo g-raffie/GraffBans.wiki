@@ -4,7 +4,7 @@ GraffBans handles bans, mutes, warnings and kicks for Paper servers and Velocity
 covers both, punishments sync across servers through the shared database, and punishment ladders,
 staff rank limits and alt detection come built in.
 
-> GraffBans is in development and not released yet. These pages describe the current build.
+> GraffBans is in **open beta**: free to use while the beta lasts. These pages describe the newest beta.
 
 ## Getting started
 - [[Installation]]: single server or Velocity network
