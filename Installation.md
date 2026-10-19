@@ -12,7 +12,14 @@
 3. In `config.yml` pick your `language` (`en` or `tr`). The built-in H2 database needs no setup.
 4. Restart.
 
-You can move to MariaDB / MySQL later by changing the `database` section.
+## Moving a single server to MariaDB / MySQL later
+Started on H2 and now joining a network? Your punishments come along:
+1. Set `database` in `config.yml` to the new MariaDB / MySQL database and restart.
+2. Run `/graffbans import h2 --dry-run` to see what would be copied, then `/graffbans import h2`.
+
+Everything moves over: punishments (with the same numbers), players, IP and name history, lockdowns and
+allowed players. Players who joined after the switch keep their new data. The new database must not have
+punishments yet. The old `database.mv.db` file stays in place; delete it once all looks right.
 
 ## A Velocity network
 GraffBans goes on the **proxy and on every backend server**, all with the **same database**.

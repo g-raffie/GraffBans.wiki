@@ -20,6 +20,13 @@ Mutes are enforced on the backends. Install GraffBans on every backend, not only
 ## Someone dodges a mute with a private message
 Add that plugin's commands to `mutes.command-blacklist` in `config.yml` and run `/graffbans reload`.
 
+## /graffbans import h2 refuses to run
+| Message | Fix |
+|---|---|
+| GraffBans still uses its H2 file | Set `database.type` to `mysql` or `mariadb` in `config.yml` and restart first |
+| H2 file was not found | `plugins/GraffBans/database.mv.db` is missing; put the old file back there |
+| The new database already has punishments | Copy into an empty database, or clear it there with `/graffbans reset-database` first |
+
 ## "Unknown command" for a staff member
 Paper shows that when the player lacks the command's permission. Check `graffbans.<command>`
 ([[Permissions]]).
