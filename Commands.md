@@ -80,6 +80,8 @@ A lockdown stays on after a restart. Players already online are not kicked.
 | `/graffbans unlink <player>` | Forget a player's IPs so `/dupeip` no longer links them |
 | `/graffbans add-login <name> <uuid> <ip>` | Record a join by hand |
 | `/graffbans import litebans [--dry-run]` | See [[Switching from LiteBans]] |
+| `/graffbans web register [player role]` | A one-time panel setup link; see [[Web Panel]] |
+| `/graffbans web disable\|enable <player>`, `/graffbans web list` | Manage panel accounts |
 | `/graffbans import h2 [--dry-run]` | Copy the built-in H2 database into MariaDB / MySQL after switching to it (see [[Installation]]) |
 | `/graffbans reset-templates` | Start every template ladder from zero (console, needs `confirm`) |
 | `/graffbans reset-database [server:<s>] [mode:delete\|deactivate\|prune] [exclude:<type>]` | Clear punishments (console, needs `confirm`) |

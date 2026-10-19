@@ -11,6 +11,10 @@
 - [[Permissions]]
 - [[Templates]]
 
+**Web panel**
+- [[Web Panel]]
+- [[Appeals]]
+
 **Running a server**
 - [[Networks]]
 - [[Staff Limits]]

@@ -52,6 +52,16 @@ Each command needs `graffbans.<command>`:
 
 Templates can require their own permission (see [[Templates]]).
 
+## Web panel
+| Permission | Default | |
+|---|---|---|
+| `graffbans.web` | op | `/graffbans web register` for yourself |
+| `graffbans.web.<role>` | op for `owner`, else nobody | Your panel role (the highest one you have counts), e.g. `graffbans.web.moderator` |
+| `graffbans.web.manage` | op | Setup links for others, turning accounts off and on, listing them |
+
+What someone may do inside the panel comes from their role's abilities (`config.yml` → `web.roles`), see
+[[Web Panel]].
+
 ## Coming from LiteBans
 While `compatibility.litebans-permissions` is `true` (default), each `litebans.*` node also grants the
 matching GraffBans node (`litebans.ban` → `graffbans.ban`, `litebans.unban.own` → `graffbans.unban.own`,

@@ -55,6 +55,39 @@ silent warning's action silent). A command starting with `console:` is always ru
 count includes the new warning; expired and removed warnings do not count. Template actions run after
 these.
 
+## appeals
+Where and how punished players appeal (the panel must run somewhere). See [[Appeals]].
+
+| Key | Default | |
+|---|---|---|
+| `enabled` | `false` | Show the appeal address and code on ban screens and mute messages. Turn on on every server |
+| `types` | `[ban, mute]` | What can be appealed |
+| `retry-after` | `7d` | After a denied appeal, the same punishment can be appealed again after this long |
+| `per-hour` | `3` | New appeals one address may send per hour |
+
+## discord
+| Key | Default | |
+|---|---|---|
+| `appeals-webhook` | `""` | A Discord channel webhook for appeal notices (new appeal, reply, decision). Only the panel's server sends them |
+
+## web
+The built-in panel. See [[Web Panel]] for setup, reverse proxy examples and roles.
+
+| Key | Default | |
+|---|---|---|
+| `enabled` | `false` | Run the panel on this server (one server only) |
+| `bind` | `127.0.0.1` | `0.0.0.0` makes it reachable from outside directly (plain HTTP) |
+| `port` | `8150` | |
+| `base-url` | `http://localhost:8150` | The address people open; a path in it (`https://site.com/panel`) makes the panel live under that path |
+| `trust-proxy-headers` | `false` | `true` only behind a reverse proxy on the same machine |
+| `session-length`, `idle-timeout` | `12h`, `1h` | How long a login lasts |
+| `public-pages` | `false` | Public ban list at `/bans`, `/mutes`, `/warnings`, `/kicks` |
+| `embed-allowed-sites` | `[]` | Sites that may show the public pages in an iframe |
+| `roles` | owner, admin, moderator, helper | Panel roles: `rank`, `abilities`, `limits-group`, `require-2fa` |
+| `theme` | | `server-name`, `logo`, `accent-color`, `mode`; reloadable |
+
+`/graffbans reload` applies `theme`; the rest of `web` needs a restart.
+
 ## security
 | Key | Default | |
 |---|---|---|

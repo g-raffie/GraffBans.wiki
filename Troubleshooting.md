@@ -27,6 +27,19 @@ Add that plugin's commands to `mutes.command-blacklist` in `config.yml` and run 
 | H2 file was not found | `plugins/GraffBans/database.mv.db` is missing; put the old file back there |
 | The new database already has punishments | Copy into an empty database, or clear it there with `/graffbans reset-database` first |
 
+## Web panel
+| Problem | Fix |
+|---|---|
+| `The web panel could not start ... is the port in use?` | Another program uses `web.port`; pick another port |
+| Setup links or appeal links point to `localhost` | Set `web.base-url` to the address people open, then restart |
+| The panel opens but its links lead to the wrong place | Under a path (`https://site.com/panel`) the proxy must pass the path on unchanged; see [[Web Panel]] |
+| "This connection is not encrypted" on the login page | Put the panel behind HTTPS (Caddy, Nginx or Cloudflare Tunnel, see [[Web Panel]]) |
+| Every visitor seems to come from `127.0.0.1` (rate limits hit everyone) | Behind a proxy on the same machine, set `web.trust-proxy-headers: true` |
+| "The form expired" | The page was open too long or the server restarted; reload it and send again |
+| Two-step codes are always wrong | The phone's clock is off; turn on automatic time. Lost the phone: a new `/graffbans web register` link resets it |
+| Ban screens show no appeal line | `appeals.enabled: true` on every server, and `<appeal>` in your `ban-screen` / `muted` messages |
+| No Discord notices | `discord.appeals-webhook` on the server that runs the panel; the console logs Discord's answer if it refuses |
+
 ## "Unknown command" for a staff member
 Paper shows that when the player lacks the command's permission. Check `graffbans.<command>`
 ([[Permissions]]).
