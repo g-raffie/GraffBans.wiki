@@ -1,0 +1,49 @@
+# Networks
+
+## Layout
+On a Velocity network GraffBans runs on the **proxy and every backend**, all connected to **one
+MariaDB / MySQL database**. Setup steps are on [[Installation]].
+
+| | Proxy | Backends |
+|---|---|---|
+| Ban check at network login | ✔ | |
+| Server ban check when switching servers | ✔ | |
+| Mutes and muted-command list | | ✔ |
+| Commands | ✔ (typed on the proxy) | ✔ (typed on that server) |
+| Announcements and kicks | ✔ | only when no proxy runs GraffBans |
+
+Mutes are enforced on the backends because modern Minecraft chat is signed: a proxy cannot cancel a
+signed message without disconnecting the player.
+
+## Sync
+Every instance writes what it does (punish, unpunish, change, delete, notices) to the shared database
+and reads the others' events every second. A ban on one server reaches the whole network within about
+two seconds. Nothing else is needed: no Redis, no plugin messaging, no extra port.
+
+While a proxy is online, backends leave kicks, messages and announcements to it, so nothing is shown
+twice. If the proxy goes away, the backends take over within about 90 seconds.
+
+`/graffbans servers` lists every connected instance.
+
+## Server scopes
+A punishment is network-wide unless you give it a scope.
+
+| You type | Applies to |
+|---|---|
+| (nothing), `-g`, `server:global`, `server:all`, `server:*` | Every server |
+| `server:survival` | Only the server named `survival` |
+| `server:local`, `server:this` | The server you typed it on |
+
+A backend's name is its `server-name` in GraffBans' `config.yml`, which must match its name in
+`velocity.toml`.
+
+- When a player is banned from the server they are on, they are moved to another server from
+  Velocity's `try` list; only if there is none are they disconnected.
+- A banned player trying to switch to that server is refused with `banned-from-server`.
+- A server ban and a network ban are separate; both apply. `/unban Steve` removes every scope,
+  `/unban Steve server:survival` only that one.
+- Scopes also work in template `flags` and with `/lockdown`.
+
+## Lockdown on a network
+`/lockdown <reason>` typed on the proxy locks the whole network; `server:<name>` locks one server.
+Lockdowns are stored in the database, so they hold on every instance and after restarts.
