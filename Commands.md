@@ -58,6 +58,16 @@ ending it.
 | `/namehistory <player>` | Names a player has joined with |
 | `/lastuuid <name>` | UUID of the player who last used that name |
 
+## Reports
+
+_Coming in the next beta._ See [[Reports]].
+
+| Command | |
+|---|---|
+| `/report <player> <reason>` | Report a player to staff (everyone) |
+| `/reports [page]` | Open reports |
+| `/reports claim|resolve|reject <id> [note]` | Take a report, or close it |
+
 ## Lockdown
 
 | Command | |

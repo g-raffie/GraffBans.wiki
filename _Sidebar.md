@@ -14,6 +14,7 @@
 **Web panel**
 - [[Web Panel]]
 - [[Appeals]]
+- [[Reports]]
 
 **Running a server**
 - [[Networks]]

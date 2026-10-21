@@ -20,6 +20,7 @@ staff rank limits and alt detection come built in.
 ## Web panel
 - [[Web Panel]]: staff accounts, two-step login, punishing from the browser, public ban list, putting it on your site
 - [[Appeals]]: players appeal with the code from their ban screen; Discord notices
+- [[Reports]]: `/report`, the report queue, what each staff member did (next beta)
 
 ## Running a server
 - [[Networks]]: proxy + backends, server scopes, how sync works

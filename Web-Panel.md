@@ -147,12 +147,13 @@ Staff change their own password on **My account**; every other device is logged 
 | Role | Can |
 |---|---|
 | `owner` | Everything |
-| `admin` | Punish, remove, change, delete, decide appeals, see IPs |
-| `moderator` | Punish, remove, change, decide appeals. Rank limits of the `moderator` group |
-| `helper` | Look, punish **only with templates**, answer appeals. Rank limits of the `helper` group |
+| `admin` | Punish, remove, change, delete, decide appeals, see IPs, handle reports, staff report |
+| `moderator` | Punish, remove, change, decide appeals, handle reports. Rank limits of the `moderator` group |
+| `helper` | Look, punish **only with templates**, answer appeals, handle reports. Rank limits of the `helper` group |
 
 Each role is a list of abilities: `view`, `punish`, `punish.template-only`, `unpunish`, `modify`,
-`delete`, `appeals.reply`, `appeals.decide`, `see-ips`. (`audit` and `users` are reserved for the audit log
+`delete`, `appeals.reply`, `appeals.decide`, `see-ips`, and from the next beta `reports` (claim and close
+player reports) and `staff-report` (the staff page; see [[Reports]]). (`audit` and `users` are reserved for the audit log
 and account pages that come later; accounts are managed with `/graffbans web` for now.)
 
 ```yaml
@@ -187,6 +188,7 @@ the panel, and cannot turn it off.
   (type, template, duration, server, reason, silent, IP).
 - **Punishment page**: details, **change** (new duration from now, new reason), **remove**, **delete**.
 - **Appeals**: see [[Appeals]].
+- **Reports** and **Staff** (next beta): see [[Reports]].
 - **My account**: password and two-step login.
 
 Every action runs the same GraffBans command as in game, as that staff member: templates, rank limits,

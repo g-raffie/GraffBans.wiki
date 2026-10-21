@@ -26,6 +26,8 @@ Each command needs `graffbans.<command>`:
 | `graffbans.admin` | op | `--hide`, `--skip`, `--server-origin` |
 | `graffbans.warnings` | everyone | See your own warnings with `/warnings` |
 | `graffbans.warnings.others` | op | See other players' warnings |
+| `graffbans.report` | everyone | `/report` (next beta) |
+| `graffbans.reports` | op | `/reports`: list, claim and close reports (next beta) |
 
 ## Notices
 
@@ -35,6 +37,7 @@ Each command needs `graffbans.<command>`:
 | `graffbans.notify.banned-join` | op | A banned player tried to join |
 | `graffbans.notify.muted-chat` | op | A muted player tried to chat |
 | `graffbans.notify.alts` | op | A player joined from a banned account's IP |
+| `graffbans.notify.report` | op | A new player report (next beta) |
 | `graffbans.notify.broadcast` | everyone | `/graffbans broadcast` messages |
 
 ## Protection and bypasses

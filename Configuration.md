@@ -65,10 +65,21 @@ Where and how punished players appeal (the panel must run somewhere). See [[Appe
 | `retry-after` | `7d` | After a denied appeal, the same punishment can be appealed again after this long |
 | `per-hour` | `3` | New appeals one address may send per hour |
 
+## reports
+_Next beta._ Player reports, see [[Reports]].
+
+| Key | Default | |
+|---|---|---|
+| `enabled` | `true` | Allow `/report` |
+| `cooldown` | `1m` | A player may send one report per this time |
+
 ## discord
 | Key | Default | |
 |---|---|---|
 | `appeals-webhook` | `""` | A Discord channel webhook for appeal notices (new appeal, reply, decision). Only the panel's server sends them |
+| `reports-webhook` | `""` | New player reports (next beta). The server where `/report` is typed sends them |
+| `staff-report-webhook` | `""` | A weekly staff report (next beta). Only the panel's server sends it |
+| `staff-report-day`, `staff-report-time` | `monday`, `"09:00"` | When the weekly staff report is sent (server time zone) |
 
 ## web
 The built-in panel. See [[Web Panel]] for setup, reverse proxy examples and roles.
