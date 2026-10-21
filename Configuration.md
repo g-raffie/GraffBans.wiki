@@ -80,6 +80,9 @@ _Next beta._ Player reports, see [[Reports]].
 | `reports-webhook` | `""` | New player reports (next beta). The server where `/report` is typed sends them |
 | `staff-report-webhook` | `""` | A weekly staff report (next beta). Only the panel's server sends it |
 | `staff-report-day`, `staff-report-time` | `monday`, `"09:00"` | When the weekly staff report is sent (server time zone) |
+| `bot.token` | `""` | The Discord bot (next beta, see [[Discord Bot]]). Runs only on the panel's server; a new token needs a restart |
+| `bot.appeals-channel`, `bot.reports-channel` | `""` | Channel IDs for appeals and reports with buttons |
+| `bot.roles` | `{}` | Discord role ID: abilities (`appeals.decide`, `reports`) |
 
 ## web
 The built-in panel. See [[Web Panel]] for setup, reverse proxy examples and roles.

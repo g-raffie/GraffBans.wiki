@@ -72,6 +72,8 @@ The channel then gets:
 Each notice links to the appeal in the panel. Mentions are always off, so a player writing `@everyone` in an
 appeal pings nobody. The texts are in the messages file (`discord:` section).
 
+From the next beta, the [[Discord Bot]] can post appeals with **Accept** and **Deny** buttons instead.
+
 ## Rules that protect you
 
 - One open appeal per punishment.

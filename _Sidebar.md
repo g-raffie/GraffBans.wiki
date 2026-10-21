@@ -15,6 +15,7 @@
 - [[Web Panel]]
 - [[Appeals]]
 - [[Reports]]
+- [[Discord Bot]]
 
 **Running a server**
 - [[Networks]]
