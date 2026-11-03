@@ -15,6 +15,27 @@ MariaDB / MySQL database**. Setup steps are on [[Installation]].
 Mutes are enforced on the backends because modern Minecraft chat is signed: a proxy cannot cancel a
 signed message without disconnecting the player.
 
+## Offline-mode networks (AuthMe)
+On an offline-mode (cracked) network anyone can join with a staff member's name. The login plugin
+(AuthMe, nLogin...) usually runs on a backend, so it never sees commands that the proxy handles: without
+protection, such a player could use `/ban` before typing the password. Set one of these in the
+**proxy's** `config.yml`:
+
+```yaml
+proxy:
+  # Your login servers (names from velocity.toml). While a player is on one of them, their GraffBans
+  # commands are passed on to that server, where the login plugin blocks them until they log in.
+  auth-servers: [auth]
+  # Or: the proxy runs no GraffBans command for players at all. Commands then only work on backends
+  # that run GraffBans. The safest choice.
+  commands: true
+```
+
+`auth-servers` is only safe if players cannot leave the login server before logging in (the usual
+AuthMe setup). The proxy console can always use every command, and bans are still checked when players
+join or switch servers. If the proxy is in offline mode and neither is set, GraffBans prints a warning
+at startup. Both settings are re-read by `/graffbans reload`. Online-mode (premium) networks need neither.
+
 ## Sync
 Every instance writes what it does (punish, unpunish, change, delete, notices) to the shared database
 and reads the others' events every second. A ban on one server reaches the whole network within about
