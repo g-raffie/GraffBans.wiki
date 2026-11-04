@@ -36,6 +36,9 @@ AuthMe setup). The proxy console can always use every command, and bans are stil
 join or switch servers. If the proxy is in offline mode and neither is set, GraffBans prints a warning
 at startup. Both settings are re-read by `/graffbans reload`. Online-mode (premium) networks need neither.
 
+A GraffBans command a player may not use on the proxy (on a login server, with `commands: false`, or
+because the permission is only given on the backend) is passed on to the backend they are on.
+
 ## Sync
 Every instance writes what it does (punish, unpunish, change, delete, notices) to the shared database
 and reads the others' events every second. A ban on one server reaches the whole network within about
