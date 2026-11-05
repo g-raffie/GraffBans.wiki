@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Configuration]]
 - [[Switching from LiteBans]]
+- [[Switching from Other Plugins]]
 
 **Using it**
 - [[Commands]]
